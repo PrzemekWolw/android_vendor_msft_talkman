@@ -1,4 +1,4 @@
-# Cityman camera blobs
+# Talkman camera blobs
 
 The rear camera uses the Qualcomm camera daemon from the Nexus 6P (angler),
 MSM8994 with VFE 4.6, instead of the Nexus 5X (bullhead) daemon this tree
@@ -9,24 +9,24 @@ inherited, which has no VFE 4.6 ISP modules.
 - 131 files: `mm-qcamera-daemon`, `libmmcamera2_*`, ISP modules
   (`*40`, `*44`, `*46`), JPEG/QOMX, actuator/EEPROM/flash libraries and the
   `imx377`/`imx179` chromatix. They overwrite the bullhead copies and the
-  48 files bullhead lacks are listed at the end of `cityman-vendor.mk`.
+  48 files bullhead lacks are listed at the end of `talkman-vendor.mk`.
   Bullhead-only camera files are kept; the angler sensor module does not
   load them.
 - The Android 13 camera branch deliberately omits the old IMX377-derived
   `libmmcamera_imx230.so` probe library. Its register programs were for another
   sensor and it could enumerate the IMX230 without delivering real frames.
   It is removed from both this branch and the product copy list.
-- The kernel branch is `lineage-20-cityman-camera`, created directly from
-  `lineage-20-cityman`. Its camera driver is aligned with this angler daemon.
+- The kernel branch is `lineage-20-talkman-camera`, created directly from
+  `lineage-20-talkman`. Its camera driver is aligned with this angler daemon.
 - The device camera branch now supplies a new source IMX230 SMIA++ module,
   with an independently specified interface tested against the actual angler
   consumer, including the Android-built shared object. It is selected only by
-  `CITYMAN_CAMERA_SMIA_EXPERIMENTAL=true`. No new sensor binary is stored in
+  `TALKMAN_CAMERA_SMIA_EXPERIMENTAL=true`. No new sensor binary is stored in
   this vendor repository. Actual image delivery and calibration remain unverified.
   Front Ducati has no validated module. No Motorola, Nubia or HTC camera
   libraries were added; see the device's `camera-sensors/imx230/ABI.md`.
 
-Per-file hashes are in `CAMERA-CITYMAN.sha256`.
+Per-file hashes are in `CAMERA-TALKMAN.sha256`.
 
 The Android 13 device camera branch also has the optional `nubia24` diagnostic
 profile: generated private init/mode register data, 24 MHz MCLK, matching PLL
