@@ -1,55 +1,37 @@
-# Lumia 950 XL (talkman) vendor tree, LineageOS 18.1
+# Lumia 950 (talkman) vendor tree, LineageOS 23.2
 
 Proprietary files for the talkman ROM built from
-`giannoccarol/android_device_msft_talkman` (branch `lineage-18.1-talkman`).
+`PrzemekWolw/android_device_msft_talkman` (branch `lineage-23.2-talkman`).
 Listed in `talkman-vendor.mk`; the camera stack is described in
-`CAMERA-TALKMAN.md`.
+`CAMERA-TALKMAN.md`, the Android 16 blob changes in `README-talkman-a16.md`.
 
 ## Firmware shipped in /vendor/firmware
 
-- Wi-Fi: `qwlan30.bin` (Android SGMT), the talkman `bdwlan30.bin` board file,
-  `wlan/qca_cld/WCNSS_qcom_cfg.ini`.
+All signed images are the Lumia 950 (MSM8992, `HW_ID 009690E1 0045 0000`) ones
+of `Android4Lumia950/firmware-microsoft-talkman`:
+
+- ADSP: `adsp.mdt`, `adsp.b00`-`b04`, `b06`, `b08`-`b15`, split from
+  `qcadsp8992.mbn`.
+- Venus (video codecs): `venus.mdt`, `venus.b00`-`b04` split from
+  `qcvss8994.mbn`, and `venus.mbn`, the unsplit image.
+- Modem MBA: `mba.b00`, the payload (offset `0x1000`) of `qcdsp1v28992.mbn`.
+- CPE: `cpe.mdt` and `cpe.b*`, from `qccpe8992.mbn`.
 - Bluetooth: `nvm_tlv_3.0/3.2.bin`, `rampatch_tlv_3.0/3.2.tlv`.
-- ADSP: `adsp.mdt`, `adsp.b00`-`b04`, `b06`, `b08`-`b12`, `b14`, `b16`, `b17`,
-  split from the Talkman `qcadsp8994.mbn` (see
-  `Documentation/arm64/talkman-adsp.txt` in the kernel).
-- Venus (video codecs): `venus.mdt`, `venus.b00`-`b04` split from the Talkman
-  `qcvss8994.mbn`, and `venus.mbn`, the unsplit image (see
-  `Documentation/arm64/talkman-venus.txt` in the kernel). The angler/bullhead
-  Venus image they replace fails authentication on this phone, which left
-  every hardware video codec unavailable.
-- Modem MBA: `mba.b00`, the 367,824-byte payload (offset `0x1000`) of the
-  Talkman `qcdsp1v28994.mbn` (build AB6A9EB9, sha256 of the `.mbn`
-  `6b75a202c7e05f042a50bfb98e5abae563e5129934146489d2d29d84a2cee60a`).
-  The modem partition written by the installer holds another MBA (build
-  AC1B8953, md5 `07d53b0364c8ccb58c49a4522daa5ebe`) that the modem boot ROM
-  rejects (`RMB_PBL_STATUS ef0b000b`, "MBA boot failed"), so the modem never
-  started and there was no mobile network. ueventd searches `/vendor/firmware`
-  before `/firmware/image`, so this one is used without rewriting the modem
-  partition.
+- Wi-Fi: `qwlan30.bin`, `bdwlan30.bin` and `wlan/qca_cld/WCNSS_qcom_cfg.ini`.
+  The two `.bin` files come from the cityman ROM and differ from the files of
+  `firmware-microsoft-talkman`.
 
-## Modem image shipped in /system/etc/firmware
+The split of an `.mbn` is the ELF header and program header table (`b00`), the
+hash segment (`b01`) and one `bNN` per program header with data; `.mdt` is
+`b00` + `b01`.
 
-The installer's `modem.img` is the Lumia 950 (talkman, MSM8992) modem: its
-MBA and its `modem.mdt` carry `HW_ID 009690E1 0045 0000` (Nokia CA
-`0000052A`), while the 950 XL boot ROM only accepts MSM8994 images
-(`HW_ID 009400E1 0045 0000`, CA `00000526`, like the Talkman ADSP and Venus).
-Both are the same modem build, `MPSS.BO.2.5.c4.3-00024-M8994FAAAANAZM-1`
-(2016-06-02); only the signature differs. On some phones the Talkman MBA
-rejected the modem headers of the partition (`MBA returned error -3 for
-headers`).
+The modem image itself is not shipped: the installer writes the Lumia 950
+`modem.img` to the modem partition, and the modem loads from there. Per-device
+data (MAC addresses, EFS) stays in `persist` and the modem partitions, which
+the ROM does not write.
 
-So the ROM ships the whole Talkman modem: `modem.mdt` and `modem.b00`-`b22`
-split from the Windows `qcdsp28994.mbn` (sha256
-`8a341eb2d92d9ee6c2430d7d6316d54866bc74535b46341d6e9b355711db4ac9`;
-`modem.mdt` = `b00` + `b01`, one `bNN` per program header with data; all 17
-segments match the signed hash table), with the same `mba.b00`. They are in
-`/system/etc/firmware` because the vendor partition has no room for 46 MB, and
-ueventd searches `/etc/firmware` first. Only `modem_pr/mcfg` (carrier
-configurations) still comes from the modem partition.
-
-No per-device data is shipped: MAC addresses and the modem EFS stay in the
-phone's `persist` and modem partitions.
+The audio calibration files in `etc/acdbdata/talkman` match the talkman ADSP;
+the bullhead ACDB makes the ADSP refuse the audio streams.
 
 ## Rear camera tuning (Android 13)
 
@@ -74,15 +56,13 @@ the front VS6955 module from the device tree (`camera-sensors/vs6955`).
 
 - **Android4Lumia950** (djokcho, EpicLPer, j0sh1x and the community): the
   talkman vendor tree this one is based on (`lineage-18.1-julian`) and
-  `Android4Lumia950/firmware-microsoft-talkman`, the source of `bdwlan30.bin`,
-  the Bluetooth firmware, the Talkman `qcadsp8994.mbn`, `qcvss8994.mbn` and
-  `qcdsp1v28994.mbn` (MBA) and `qcdsp28994.mbn` (modem image, commit `f489e27`).
+  `Android4Lumia950/firmware-microsoft-talkman`, the source of the signed
+  firmware above and of the Bluetooth firmware.
 - **Google / Qualcomm**: the angler and bullhead 8.1 blobs (camera daemon
   stack and other vendor libraries).
 - **shadowofleaf96** (`shadowofleaf96/android_vendor_msft_talkman`,
-  `9e57307`): the Talkman ACDB calibration files
-  (`etc/acdbdata/talkman/Talkman_*_cal.acdb`), which match the Talkman ADSP
-  firmware; the bullhead ACDB makes the ADSP refuse the audio streams.
+  `9e57307`): the talkman ACDB calibration files
+  (`etc/acdbdata/talkman/Talkman_*_cal.acdb`).
 - **OnePlus / Qualcomm**, via **davigamer987**
   (`davigamer987/vendor_oneplus_oneplus2`, branch `lineage-22.2`, `1abfce3`):
   the MSM8994 `perfd` daemon, `perf-profile1`-`5.conf` and

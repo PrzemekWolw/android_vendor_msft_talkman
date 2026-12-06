@@ -132,9 +132,9 @@ PRODUCT_COPY_FILES += \
     vendor/msft/talkman/proprietary/vendor/firmware/adsp.b10:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b10 \
     vendor/msft/talkman/proprietary/vendor/firmware/adsp.b11:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b11 \
     vendor/msft/talkman/proprietary/vendor/firmware/adsp.b12:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b12 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b13:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b13 \
     vendor/msft/talkman/proprietary/vendor/firmware/adsp.b14:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b14 \
-    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b16:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b16 \
-    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b17:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b17 \
+    vendor/msft/talkman/proprietary/vendor/firmware/adsp.b15:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.b15 \
     vendor/msft/talkman/proprietary/vendor/firmware/adsp.mdt:$(TARGET_COPY_OUT_VENDOR)/firmware/adsp.mdt \
     vendor/msft/talkman/proprietary/vendor/firmware/bdwlan30.bin:$(TARGET_COPY_OUT_VENDOR)/firmware/bdwlan30.bin \
     vendor/msft/talkman/proprietary/vendor/firmware/btfw32.tlv:$(TARGET_COPY_OUT_VENDOR)/firmware/btfw32.tlv \
@@ -558,28 +558,3 @@ PRODUCT_COPY_FILES += \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera_isp_scaler_viewfinder46.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera_isp_scaler_viewfinder46.so \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera_isp_wb46.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera_isp_wb46.so \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera_sony_imx179_eeprom.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera_sony_imx179_eeprom.so
-
-# Talkman modem: the Windows qcdsp28994.mbn split into modem.mdt + modem.bNN, and
-# its MBA. Both are signed for MSM8994, unlike the modem partition written by the
-# installer (Lumia 950 / MSM8992 images). ueventd searches /etc/firmware first.
-PRODUCT_COPY_FILES += \
-    vendor/msft/talkman/proprietary/system/etc/firmware/mba.b00:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/mba.b00 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b00:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b00 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b01:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b01 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b03:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b03 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b04:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b04 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b05:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b05 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b06:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b06 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b07:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b07 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b08:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b08 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b09:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b09 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b10:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b10 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b11:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b11 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b12:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b12 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b13:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b13 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b14:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b14 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b18:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b18 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b19:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b19 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b20:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b20 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.b22:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.b22 \
-    vendor/msft/talkman/proprietary/system/etc/firmware/modem.mdt:$(TARGET_COPY_OUT_SYSTEM)/etc/firmware/modem.mdt

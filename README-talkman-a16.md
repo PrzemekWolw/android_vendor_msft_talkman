@@ -1,4 +1,4 @@
-# Blob changes for Android 16 (lineage-23-talkman)
+# Blob changes for Android 16 (lineage-23.2-talkman)
 
 Android 16 always runs the full Treble linker configuration: vendor processes
 see only `/vendor` libraries and the LLNDK set. Android 13 ran this device with
