@@ -1,43 +1,22 @@
 # Talkman camera blobs
 
-The rear camera uses the Qualcomm camera daemon from the Nexus 6P (angler),
-MSM8994 with VFE 4.6, instead of the Nexus 5X (bullhead) daemon this tree
-inherited, which has no VFE 4.6 ISP modules.
+The Lumia 950 (MSM8992) has VFE 4.4. The camera stack is the Nexus 6P (angler)
+`mm-qcamera-daemon` set with the Nexus 5X (bullhead, MSM8992) ISP modules,
+because the angler ISP modules (VFE 4.6) fault on VFE 4.4 and give a green
+picture.
 
-- Source: Google factory image `angler-opm7.181205.001-factory-b75ce068.zip`
-  (SHA-256 `b75ce068f23a0e793805f80fccbc081eca52861ef5eb080c47f502de4c3f9713`), `vendor.img`.
-- 131 files: `mm-qcamera-daemon`, `libmmcamera2_*`, ISP modules
-  (`*40`, `*44`, `*46`), JPEG/QOMX, actuator/EEPROM/flash libraries and the
-  `imx377`/`imx179` chromatix. They overwrite the bullhead copies and the
-  48 files bullhead lacks are listed at the end of `talkman-vendor.mk`.
-  Bullhead-only camera files are kept; the angler sensor module does not
-  load them.
-- The Android 13 camera branch deliberately omits the old IMX377-derived
-  `libmmcamera_imx230.so` probe library. Its register programs were for another
-  sensor and it could enumerate the IMX230 without delivering real frames.
-  It is removed from both this branch and the product copy list.
-- The kernel branch is `lineage-20-talkman-camera`, created directly from
-  `lineage-20-talkman`. Its camera driver is aligned with this angler daemon.
-- The device camera branch now supplies a new source IMX230 SMIA++ module,
-  with an independently specified interface tested against the actual angler
-  consumer, including the Android-built shared object. It is selected only by
-  `TALKMAN_CAMERA_SMIA_EXPERIMENTAL=true`. No new sensor binary is stored in
-  this vendor repository. Actual image delivery and calibration remain unverified.
-  Front Ducati has no validated module. No Motorola, Nubia or HTC camera
-  libraries were added; see the device's `camera-sensors/imx230/ABI.md`.
+| Part | Files |
+|---|---|
+| Daemon and common modules | angler `mm-qcamera-daemon`, `libmmcamera2_*`, JPEG/QOMX, from `angler-opm7.181205.001-factory-b75ce068.zip` (SHA-256 `b75ce068f23a0e793805f80fccbc081eca52861ef5eb080c47f502de4c3f9713`) |
+| ISP | bullhead `libmmcamera2_isp_modules.so` and `libmmcamera_isp_*` (22 files) |
+| Rear IMX230 | `libmmcamera_imx230.so` (mount angle 90), `libchromatix_imx230_*` (the 10 cityman tuning libraries; the IMX377 copies give a pink preview), `libactuator_cityman*.so` (autofocus), `libflash_hill.so` (Hill flash) |
+| Front VS6955 | `libmmcamera_vs6955.so` (mount angle 270 at file offset `0x2da4`, the front image is otherwise upside down), `libchromatix_vs6955_*` |
+| Iris camera (ck71ir) | `libmmcamera_ck71ir.so` is built from the device tree (`TALKMAN_CAMERA_IRIS=true`). The daemon sensor list in `libmmcamera2_sensor_modules.so` is `imx230, vs6955, ck71ir` |
 
-Per-file hashes are in `CAMERA-TALKMAN.sha256`.
+`liboemcamera.so` is the angler file; the Android 16 blob changes are in
+`README-talkman-a16.md`. Per-file hashes of the camera files are in
+`CAMERA-TALKMAN.sha256`.
 
-The Android 13 device camera branch also has the optional `nubia24` diagnostic
-profile: generated private init/mode register data, 24 MHz MCLK, matching PLL
-and output metadata, and the three CSID entries from the old A11 reference.
-It is built by the source plugin with the existing angler ABI; no Nubia daemon,
-HAL, sensor executable or chromatix is added to this vendor repository.
-The default remains `smia9`. See `camera-sensors/imx230/NUBIA24.md` in the device
-tree, including the explicit private input and first-probe clock requirements.
-The source module is already enumerated on the owner's A13 ROM, but CSI header
-ECC errors still prevent preview. The 24 MHz candidate needs its own phone test.
-
-`liboemcamera.so` is the unmodified angler file; the device tree provides
-the old `SensorManager::createEventQueue(String8, int)` through
-`libsensor_camera_shim` (`TARGET_LD_SHIM_LIBS`).
+Verified on a Lumia 950 (2026-12-06): rear and front camera in the stock
+camera, Open Camera and Arco, flash and flashlight, upright images, three
+camera ids with the iris camera as the third.

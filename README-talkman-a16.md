@@ -19,7 +19,8 @@ from `device.mk`.
 | `vendor/lib{,64}/mediadrm/libwvdrmengine.so` | `libprotobuf-cpp-lite.so` → `libprotobuf-cpp-lite-3.9.1-vendorcompat.so`; add `libcrypto_shim.so` |
 | `bin/ATFWD-daemon`, `bin/cnd`, `vendor/lib{,64}/libcne.so` | add `libcutils_shim.so` (was `TARGET_LD_SHIM_LIBS`) |
 | `vendor/lib{,64}/hw/android.hardware.nfc@1.0-impl.so` | drop `libhidltransport.so` (merged into `libhidlbase.so` since Android 11; the NFC HAL failed to load and the NFC service crashed in a loop) |
-| `bin/netmgrd`, `bin/qmuxd` | add `libtalkman_ds_target.so` (was an `LD_PRELOAD` in `init.talkman.rc`, inherited by the system `sh` they spawn, which cannot load vendor libraries) |
+| `vendor/lib/libmmcamera_vs6955.so` | mount angle 270 (u32 at file offset `0x2da4`) |
+| `bin/netmgrd`, `bin/qmuxd` | add `libtalkman_ds_target.so` (was an `LD_PRELOAD` in `init.talkman.rc`, inherited by the system `sh` they spawn, which cannot load vendor libraries). Made with `patchelf --replace-needed libcityman_ds_target.so libtalkman_ds_target.so` on the blobs that still named the cityman library |
 | `proprietary/bin/pm-service` | add `libutils-v33.so` (Android 16 libutils aborts on "RefBase used with stack pointer argument"; without pm-service the modem is never powered) |
 
 Other changes:

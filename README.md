@@ -33,24 +33,11 @@ the ROM does not write.
 The audio calibration files in `etc/acdbdata/talkman` match the talkman ADSP;
 the bullhead ACDB makes the ADSP refuse the audio streams.
 
-## Rear camera tuning (Android 13)
+## Camera
 
-The rear IMX230 uses the angler IMX377 chromatix. Ten of those libraries
-(`libchromatix_imx377_common.so` and the `cpp_*` ones) are modified for
-talkman ("v4-combo"):
-
-- lens shading: luminance corrected at 75% and colour shading at half, the
-  Lumia rule found in the stock Windows camera calibration; full IMX377
-  shading gave purple corners and amplified corner noise;
-- CPP wavelet denoise: luma noise profile x1.4, chroma x1.6, because the
-  IMX230 1.12 um pixels are noisier than the IMX377 ones.
-
-The changes are plain scaling of the existing tables; no Lumia calibration
-data is shipped. `CAMERA-TALKMAN.sha256` lists the modified files.
-
-`libmmcamera2_sensor_modules.so` (angler) has one change: the unused `imx258`
-entry of its compiled sensor list is renamed `vs6955`, so the daemon loads
-the front VS6955 module from the device tree (`camera-sensors/vs6955`).
+See `CAMERA-TALKMAN.md`. The rear IMX230 uses the cityman chromatix set
+(`libchromatix_imx230_*`) and actuator libraries; the front VS6955 library has
+its mount angle patched; the Hill flash library is `libflash_hill.so`.
 
 ## Credits
 

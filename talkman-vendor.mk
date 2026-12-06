@@ -278,6 +278,20 @@ PRODUCT_COPY_FILES += \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera2_is.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera2_is.so \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera2_isp_modules.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera2_isp_modules.so \
     vendor/msft/talkman/proprietary/vendor/lib/libmmcamera_imx230.so:$(TARGET_COPY_OUT_VENDOR)/lib/libmmcamera_imx230.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_snapshot.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_snapshot.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_postproc.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_postproc.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_liveshot.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_liveshot.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_default_video.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_default_video.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_cpp_video.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_cpp_video.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_cpp_uhd_video.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_cpp_uhd_video.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_cpp_snapshot.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_cpp_snapshot.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_cpp_preview.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_cpp_preview.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_cpp_liveshot.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_cpp_liveshot.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libchromatix_imx230_common.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_imx230_common.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libactuator_cityman_camera.so:$(TARGET_COPY_OUT_VENDOR)/lib/libactuator_cityman_camera.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libactuator_cityman_camcorder.so:$(TARGET_COPY_OUT_VENDOR)/lib/libactuator_cityman_camcorder.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libactuator_cityman.so:$(TARGET_COPY_OUT_VENDOR)/lib/libactuator_cityman.so \
+    vendor/msft/talkman/proprietary/vendor/lib/libflash_hill.so:$(TARGET_COPY_OUT_VENDOR)/lib/libflash_hill.so \
     vendor/msft/talkman/proprietary/vendor/lib/libchromatix_vs6955_hwqc_liveshot.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_vs6955_hwqc_liveshot.so \
     vendor/msft/talkman/proprietary/vendor/lib/libchromatix_vs6955_hwqc_preview.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_vs6955_hwqc_preview.so \
     vendor/msft/talkman/proprietary/vendor/lib/libchromatix_vs6955_hwqc_video_binning.so:$(TARGET_COPY_OUT_VENDOR)/lib/libchromatix_vs6955_hwqc_video_binning.so \
